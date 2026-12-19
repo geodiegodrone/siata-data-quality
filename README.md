@@ -10,6 +10,7 @@
 - [Alerta temprana, referentes y riesgos adicionales](parte1/06_alertas.md)
 - [Parte 2 · A1–A6 · Análisis exploratorio](parte2/eda/README.md)
 - [Parte 2 · B1–B6 · Modelado y validación temporal](parte2/modelos/README.md)
+- [Parte 2 · C1–C5 · Detección de anomalías](parte2/anomalias/README.md)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 
@@ -25,6 +26,7 @@ python -m src.indicadores
 python -m src.control
 python -m src.eda
 python -m src.modelos
+python -m src.anomalias
 ```
 
 Los originales son de uso exclusivo de la evaluación. Se conservan fuera de Git. Los resultados se presentan agregados. Trabajo en curso.

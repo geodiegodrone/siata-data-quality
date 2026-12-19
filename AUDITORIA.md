@@ -114,6 +114,18 @@ La salida de red se identificó en Japón. Sin una comparación simultánea desd
 
 La evaluación documenta subcobertura en situaciones críticas. Cumplir el análisis no acredita seguridad operativa.
 
+## Parte 2 · [Tarea C](parte2/anomalias/README.md)
+
+| Literal | Resultado | Evidencia |
+|---|---|---|
+| C1 | 🟢 Cumple | [Reglas](src/anomalias.py) de rango, salto, persistencia y coherencia |
+| C2 | 🟢 Cumple | [Búsqueda temporal](parte2/anomalias/busqueda.md) por estación para Isolation Forest |
+| C3 | 🟢 Cumple | [Matrices](parte2/anomalias/resultados.md), precisión, exhaustividad, F1, intersección, unión y sensibilidad al código 2 |
+| C4 | 🟢 Cumple | [Episodios](parte2/anomalias/eventos.json), cuatro hipótesis de triaje y preservación de extremos |
+| C5 | 🟢 Cumple | Diccionario por red, estados, motivos y prioridad diferenciados |
+
+[Pruebas](tests/test_anomalias.py) de reglas, métricas, episodios y separación temporal. La clasificación es inferencial. Los indicadores miden acuerdo con la fuente, sin acreditar causalidad física ni aptitud para alertamiento autónomo.
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
@@ -126,7 +138,7 @@ La evaluación documenta subcobertura en situaciones críticas. Cumplir el anál
 | 1 | 25 | 1.10 a–d, 1.11 y 1.12 | 🟢 Revisado |
 | 2 | 15 | A1–A6 | 🟢 Revisado |
 | 2 | 20 | B1–B6 por archivo | 🟢 Revisado |
-| 2 | 15 | C1–C5 | Pendiente |
+| 2 | 15 | C1–C5 | 🟢 Revisado |
 | 2 | 10 | D1–D5 | Pendiente |
 | 2 | 20 | E1–E6 | Parcial |
 | 2 | 20 | F1–F7 y diseño | Pendiente |

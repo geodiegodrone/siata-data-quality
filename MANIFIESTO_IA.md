@@ -21,3 +21,5 @@ En la ampliación de A, Codex implementó el contraste de 24 desplazamientos por
 En B se utilizó Codex para implementar la agregación, descomposición, evaluación secuencial y pruebas. La baja cobertura en lluvia y radiación motivó comparar calibraciones por grupos. Se conservaron resultados desfavorables y referencias ingenuas para explicitar límites operativos.
 
 En la segunda versión de B, Codex implementó la búsqueda por pliegues temporales, el remuestreo por bloques y las pruebas de selección. Se mantuvo la versión anterior como control y se documentaron también los casos en que el ajuste degradó el desempeño.
+
+En C se utilizó Codex para implementar reglas, ajustar Isolation Forest, contrastar códigos y generar el catálogo derivado. Se evitó asignar una causa física a las rarezas estadísticas sin evidencia adicional y se comprobó que cambiar las etiquetas de abril no alterara las detecciones de ese mes.
