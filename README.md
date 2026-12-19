@@ -1,5 +1,9 @@
 # Calidad de series hidrometeorológicas | SIATA
 
+**[Abrir el dashboard interactivo](https://rawcdn.githack.com/geodiegodrone/siata-data-quality/4d7586a1439cedd4f976c309ff629f7d61d4d507/panel/index.html)**
+
+Si aparece el aviso de contenido externo de raw.githack.com, seleccione **Open the page**. El tablero funciona sin registro ni instalación. La versión publicada corresponde a la [rama pública de distribución](https://github.com/geodiegodrone/siata-data-quality/tree/gh-pages) y usa únicamente resultados derivados.
+
 ¿Qué tan confiable es una medición para emitir una alerta? El análisis distingue la llegada de un registro, la disponibilidad de una medición y su aptitud para la decisión.
 
 - [Marco conceptual y niveles de procesamiento](parte1/01_marco.md)

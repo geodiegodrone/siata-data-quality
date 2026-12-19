@@ -1,5 +1,9 @@
 # F · Panel de calidad de la red
 
+**[Abrir el dashboard interactivo](https://rawcdn.githack.com/geodiegodrone/siata-data-quality/4d7586a1439cedd4f976c309ff629f7d61d4d507/panel/index.html)**
+
+Si aparece el aviso de contenido externo de raw.githack.com, seleccione **Open the page**. El tablero funciona sin registro ni instalación. La versión publicada corresponde a la [rama pública de distribución](https://github.com/geodiegodrone/siata-data-quality/tree/gh-pages) y usa únicamente resultados derivados.
+
 [Boceto previo](boceto.md) · [Salud](salud.png) · [Series](serie.png) · [Episodios](../ingenieria/turno.png) · [Relaciones](../ingenieria/ciclo.png)
 
 Desde la raíz del repositorio, con Python 3 y sin el ZIP privado, ejecutar un solo comando.
