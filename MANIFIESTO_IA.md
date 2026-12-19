@@ -15,3 +15,5 @@ Para 1.9 Codex contrastó el HTML del geoportal y del tutorial, preparó la matr
 En la revisión de 1.9 se documentó la ubicación de salida de la conexión como posible factor sin atribuirle causalidad. En 1.10–1.12 Codex consultó las fuentes de OMM, IDEAM y NOAA, estructuró la comparación y propuso indicadores y riesgos. Se distinguieron indicadores que exigen bitácoras externas de resultados calculables con los CSV.
 
 Para A1–A6 se utilizó Codex para programar y ejecutar el análisis, preparar tablas y figuras, revisar conteos y redactar interpretaciones. Se corrigió la identificación de las horas con más ausencias al contrastar el texto con la tabla. Se mantuvo el horario registrado para no imponer una zona sin metadatos.
+
+En la ampliación de A, Codex implementó el contraste de 24 desplazamientos por mes, convirtió 6004 a hora colombiana, probó límites temporales y regeneró las figuras. El contraste solar reemplaza la decisión preliminar de conservar el reloj sin ajuste para el análisis. Los archivos de entrada permanecen intactos.

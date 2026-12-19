@@ -2,6 +2,17 @@
 
 | Est. | Prueba | Resultado |
 |---|---|---|
+| 6004 | horas pico locales por mes dic–abr | 12, 12, 11, 12, 12 |
+| 6004 | minutos observados dentro de diciembre–abril | 214524 |
+| 6004 | positivos 20–04 por código 1582 y 1583 en COT | 0 |
+| 803 | saltos >100 que sobreviven al sumar 10 al nivel | 20 |
+| 6004 | días COT con al menos 90 % de minutos | 146 |
+| 6004 | minutos comunes de las cuatro estaciones | 217140 |
+| 6004 | minutos fuera del calendario local de diciembre a abril | 300 |
+| 6004 | minutos sin radiación en el borde inicial excluido | 1 |
+| 803 | saltos >100 en diciembre o marzo | 20 |
+| 35/367 | coincidencias con desplazamientos −1, 0, +1 min | 7, 7, 2 |
+| 35 | desacuerdos al mover P2 −1, 0, +1 min | 2353, 2071, 2392 |
 | 35 | horas completas activas | 356 |
 | 35 | horas completas activas con desacuerdo | 192 |
 | 803 | mediana diaria máxima | 244.6 |

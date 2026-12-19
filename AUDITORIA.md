@@ -97,7 +97,7 @@ La salida de red se identificó en Japón. Sin una comparación simultánea desd
 | A5 | 🟢 Cumple | [Reglas físicas, relaciones internas y sensibilidad al reloj](parte2/eda/contrastes.md) |
 | A6 | 🟢 Cumple | Cinco hallazgos con evidencia, impacto y acción en el informe |
 
-La zona de 6004 y las unidades son hipótesis por confirmar. Conservar los relojes originales y documentar sensibilidad antes de modelar o estimar rezagos.
+🟢 Ajuste aplicado a 6004. [Prueba solar mensual](parte2/eda/reloj.md) y [pruebas de zona, límites e integración](tests/test_reloj.py). Se conservan originales y se limita la comparación al soporte común. Las unidades sin ficha se identifican como inferidas.
 
 ## Plan de trabajo y pesos
 
