@@ -14,6 +14,7 @@ Con Python 3.11 o posterior, guardar el ZIP original sin descomprimir en `data/d
 ```sh
 python -m unittest discover -s tests -v
 python -m src.perfil
+python -m src.indicadores
 ```
 
 Los originales son de uso exclusivo de la evaluación. Se conservan fuera de Git. Los resultados se presentan agregados. Trabajo en curso.

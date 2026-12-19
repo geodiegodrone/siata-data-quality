@@ -44,3 +44,5 @@ Un cero de lluvia es plausible en un intervalo seco y también puede aparecer si
 **De validado a producto.** Cambian el soporte temporal y el mensaje para el usuario. Si los valores son incrementos, se suma un canal validado por ventana, evitando contar dos veces la lluvia de canales redundantes. En una hora con datos faltantes se puede publicar la suma observada como parcial junto con la cobertura. Para alertamiento se mantiene visible la evidencia de lluvia intensa aunque falten minutos.
 
 Evidencia reproducible en [el perfil de estaciones](../src/perfil.py). Las unidades y el significado de las banderas requieren confirmación del operador.
+
+**Contraste cuantitativo para 1.1.** En la estación 367 las 217.397 lecturas de humedad caen en el rango convencional de 0 a 100 %. Aun así, faltan 43 de los 217.440 minutos previstos. La validez de dominio alcanza el 100 % y la completitud el 99,9802 %. Ninguna cifra permite descartar un sesgo de calibración. Para investigarlo compararía el sensor con una referencia trazable bajo condiciones equivalentes. Véanse los [cálculos y supuestos](02_indicadores.md).

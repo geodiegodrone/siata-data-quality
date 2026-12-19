@@ -4,14 +4,23 @@ import hashlib
 import io
 import math
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from zipfile import ZipFile
 
 HUELLAS = {"367": "be842695ed19", "803": "2599ff306a22",
            "6004": "f5ca2bdc6485", "35": "423eddaa1be6"}
 
 
+def normalizar(fecha):
+    zona = ZoneInfo("America/Bogota")
+    if fecha.tzinfo is None:
+        fecha = fecha.replace(tzinfo=zona)
+    return fecha.astimezone(zona)
+
+
 def cobertura(filas, codigo, inicio, fin, segundos, centinelas=()):
     """Intervalos semiabiertos anclados en inicio. Una variable por llamada."""
+    inicio, fin = normalizar(inicio), normalizar(fin)
     paso = timedelta(seconds=segundos)
     if segundos <= 0 or fin <= inicio or (fin - inicio) % paso:
         raise ValueError("Se requieren intervalos completos y positivos")
@@ -20,7 +29,10 @@ def cobertura(filas, codigo, inicio, fin, segundos, centinelas=()):
     for fila in filas:
         if str(fila["codigo"]) != str(codigo):
             continue
-        fecha = datetime.fromisoformat(fila["fecha_hora"])
+        try:
+            fecha = normalizar(datetime.fromisoformat(fila["fecha_hora"]))
+        except (ValueError, TypeError, KeyError) as exc:
+            raise ValueError(f"Fecha inválida para estación {codigo}") from exc
         if not inicio <= fecha < fin:
             continue
         try:
