@@ -13,6 +13,7 @@
 - [Parte 2 · C1–C5 · Detección de anomalías](parte2/anomalias/README.md)
 - [Parte 2 · D1–D5 · Correlaciones y relaciones](parte2/relaciones/README.md)
 - [Parte 2 · E1–E6 · Ingeniería y producción](parte2/ingenieria/README.md) · [Resumen ejecutivo en PDF](parte2/ingenieria/resumen.pdf)
+- [Parte 2 · F1–F7 · Panel interactivo](parte2/panel/README.md)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 
@@ -36,9 +37,10 @@ python -m src.eda
 python -m src.modelos
 python -m src.anomalias
 python -m src.relaciones
+python -m src.panel
 ```
 
-Los originales son de uso exclusivo de la evaluación y se conservan fuera de Git. Para explorar episodios y relaciones sin el ZIP, ejecutar desde la raíz y abrir [el panel local](http://127.0.0.1:8000/panel/).
+Los originales son de uso exclusivo de la evaluación y se conservan fuera de Git. Para explorar las cinco vistas del tablero sin el ZIP, ejecutar desde la raíz y abrir [el panel local](http://127.0.0.1:8000/panel/).
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory parte2

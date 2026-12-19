@@ -143,13 +143,27 @@ La evaluación documenta subcobertura en situaciones críticas. Cumplir el anál
 | Literal | Estado | Evidencia |
 |---|---|---|
 | E1 | 🟢 Cumple | [Instrucciones](README.md), historial Git y versiones fijadas en [requirements.txt](requirements.txt) |
-| E2 | 🟢 Cumple | [Módulos](src) y [49 pruebas](tests), incluidas reglas de calidad y casos límite |
+| E2 | 🟢 Cumple | [Módulos](src) y [53 pruebas](tests), incluidas reglas de calidad y casos límite |
 | E3 | 🟢 Cumple | [Verificación del ZIP](src/reproducir.py), originales excluidos de Git y salidas derivadas versionadas |
 | E4 | 🟢 Cumple | [Propuesta breve en AWS](parte2/ingenieria/README.md#e4--producción-en-aws) con operación local, recuperación y promoción controlada |
 | E5 | 🟢 Cumple | [Resumen de dos páginas](parte2/ingenieria/resumen.pdf) con dos capturas funcionales, hallazgos y responsables |
 | E6 | 🟢 Cumple | [Declaración de uso](MANIFIESTO_IA.md), decisiones, correcciones y alcance de las verificaciones |
 
 El análisis de A–D se ejecutó desde un clon limpio con Python 3.12.14. El control anterior y posterior del ZIP coincidió. Las pruebas de las vistas incluidas en el PDF se ejecutan por separado con [Playwright](src/informe.py).
+
+## Parte 2 · [Tarea F](parte2/panel/README.md)
+
+| Literal | Estado | Evidencia |
+|---|---|---|
+| F1 | 🟢 Cumple | [Boceto](parte2/panel/boceto.md) previo a la implementación, audiencia y jerarquía |
+| F2 | 🟢 Cumple | [Salud](parte2/panel/salud.png), 12 variables, tres indicadores, umbrales, denominadores y estados |
+| F3 | 🟢 Cumple | [Series](parte2/panel/serie.png), filtros, marcas separadas e intervalos para las cuatro variables de B |
+| F4 | 🟢 Cumple | [Episodios](parte2/ingenieria/turno.png) paginados con filtros por estación, tipo, detección y severidad |
+| F5 | 🟢 Cumple | [Seis parejas](parte2/ingenieria/ciclo.png) con dos medidas, 13 desfases y ajuste del ciclo |
+| F6 | 🟢 Cumple | [Ayuda](parte2/panel/panel.js) con unidades, banderas, fuente, corte y limitaciones |
+| F7 | 🟢 Cumple | [Inicio local](parte2/panel/README.md) con un comando sin datos crudos |
+
+[Pruebas de agregación](tests/test_panel.py) y [navegación en Chromium](src/informe.py). La auditoría evalúa el funcionamiento del semáforo, por lo que una alerta real del sensor se conserva en pantalla.
 
 ## Plan de trabajo y pesos
 
@@ -166,6 +180,6 @@ El análisis de A–D se ejecutó desde un clon limpio con Python 3.12.14. El co
 | 2 | 15 | C1–C5 | 🟢 Revisado |
 | 2 | 10 | D1–D5 | 🟢 Revisado |
 | 2 | 20 | E1–E6 | 🟢 Revisado |
-| 2 | 20 | F1–F7 y diseño | Parcial · boceto, episodios y relaciones |
+| 2 | 20 | F1–F7 y diseño | 🟢 Revisado |
 
 Antes de entregar, reproducir desde un clon limpio, verificar historial sin datos crudos, revisar manifiesto, capturas y resumen de dos páginas, comprobar acceso público y hora de los commits.
