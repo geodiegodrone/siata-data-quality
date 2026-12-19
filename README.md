@@ -1,0 +1,19 @@
+# Calidad de series hidrometeorológicas | SIATA
+
+¿Qué tan confiable es una medición para emitir una alerta? El análisis distingue la llegada de un registro, la disponibilidad de una medición y su aptitud para la decisión.
+
+- [Marco conceptual y niveles de procesamiento](parte1/01_marco.md)
+- [Indicadores de calidad](parte1/02_indicadores.md)
+- [Auditoría de requisitos](AUDITORIA.md)
+- [Uso de IA](MANIFIESTO_IA.md)
+
+## Reproducción
+
+Con Python 3.11 o posterior, guardar el ZIP original sin descomprimir en `data/datos_prueba_tecnica_SIATA.zip`. Ejecutar desde la raíz con la biblioteca estándar.
+
+```sh
+python -m unittest discover -s tests -v
+python -m src.perfil
+```
+
+Los originales son de uso exclusivo de la evaluación. Se conservan fuera de Git. Los resultados se presentan agregados. Trabajo en curso.
