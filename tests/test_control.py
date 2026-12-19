@@ -34,3 +34,9 @@ class Control(unittest.TestCase):
     def test_viento_independiente(self):
         self.assertEqual(self.marcas([self.fila(0, None, 2), self.fila(1, 50, None)], 2),
                          ["VIENTO", "FALTA_H", "FALTA_VIENTO"])
+
+    def test_hueco_reinicia_persistencia(self):
+        filas = [self.fila(i) for i in range(119) if i != 59]
+        self.assertEqual(self.marcas(filas, 119), ["HUECO"])
+        self.assertEqual(self.marcas([self.fila(i) for i in range(60)], 60),
+                         ["PERSISTE_H"])
