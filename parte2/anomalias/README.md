@@ -51,7 +51,7 @@ Para medir concordancia se adopta provisionalmente calidad distinta de 1 como po
 
 ## C4. Clasificación de episodios relevantes
 
-Un episodio agrupa minutos contiguos de la misma estación con idénticos motivos, hipótesis y prioridad. Un cambio de motivo divide una racha. El catálogo cubre marzo y abril en hora colombiana, incluso si falta la etiqueta original. Se detectaron 8.001 episodios. Las categorías describen hipótesis para decidir cómo tratar los datos. Los CSV no contienen diagnósticos de campo.
+Un episodio agrupa minutos contiguos de la misma estación con idénticos motivos, hipótesis y prioridad. Un cambio de motivo divide una racha. El catálogo cubre marzo y abril en hora colombiana, incluso si falta la etiqueta original. Se detectaron 8.047 episodios. Las categorías describen hipótesis para decidir cómo tratar los datos. Los CSV no contienen diagnósticos de campo.
 
 | Hipótesis | Evidencia y ejemplo COT | Tratamiento |
 |---|---|---|
