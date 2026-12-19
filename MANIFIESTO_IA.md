@@ -5,3 +5,5 @@ Se utilizó ChatGPT con Codex para interpretar la rúbrica, explorar los cuatro 
 Las ejecuciones documentadas hasta ahora corresponden al asistente. Queda pendiente que el candidato documente en sus palabras las decisiones que adopte, las modificaciones o descartes y las verificaciones que realice personalmente.
 
 En la segunda revisión se utilizó Codex para probar fechas y ventanas pequeñas, comparar tres percentiles de humedad y actualizar las fichas con evidencia. Se corrigió la clasificación de un único incumplimiento en una hora y el tratamiento de empates en diferencias decimales.
+
+Para 1.5 y 1.6 se utilizó Codex en la redacción y en la implementación de controles y pruebas. El contraste con la humedad al 100 % motivó distinguir persistencia de falla confirmada.

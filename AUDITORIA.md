@@ -28,13 +28,26 @@ En 1.3 se revisaron para cada ficha dimensión, objetivo, fórmula, unidad, peri
 
 El verde acredita el requisito evaluado. La calibración en producción y la evaluación externa quedan fuera del alcance de esta revisión. Los resultados se reproducen con los comandos del README.
 
+## Bloque 2.3 · Normas y estándares
+
+| Control | Resultado | Evidencia |
+|---|---|---|
+| 1.5 DAMA-DMBOK 2 | 🟢 Cumple | Responsable y cierre de incidencias |
+| 1.5 ISO 8000, 25012 y 25024 | 🟢 Cumple | Ficha reproducible por variable |
+| 1.5 ISO 19115 y 19157 | 🟢 Cumple | Referencia espacial y contraste posicional |
+| 1.5 OMM 8 y 100 | 🟢 Cumple | Calibración y continuidad |
+| 1.5 OMM 1131 y WIGOS | 🟢 Cumple | Acción correctiva e historial de emplazamiento |
+| 1.5 FAIR | 🟢 Cumple | Identificador, acceso, esquema y licencia |
+| 1.6 Prueba, umbral y bandera por etapa | 🟢 Cumple | [Seis etapas](parte1/03_estandares.md) y [cinco pruebas nuevas](tests/test_control.py) |
+| 1.6 Contraste empírico | 🟢 Cumple | [Estación 367](src/control.py), separación de calibración y evaluación |
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
 |---|---:|---|---|
 | 1 | 15 | 1.1 a–c y 1.2 | 🟢 Revisado |
 | 1 | 20 | 1.3 y 1.4 | 🟢 Revisado |
-| 1 | 10 | 1.5 y 1.6 | Pendiente |
+| 1 | 10 | 1.5 y 1.6 | 🟢 Revisado |
 | 1 | 15 | 1.7 a–i, tabla y 1.8 | Pendiente |
 | 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | Pendiente |
 | 1 | 25 | 1.10 a–d, 1.11 y 1.12 | Pendiente |

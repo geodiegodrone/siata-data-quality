@@ -4,6 +4,7 @@
 
 - [Marco conceptual y niveles de procesamiento](parte1/01_marco.md)
 - [Indicadores de calidad](parte1/02_indicadores.md)
+- [Normas y cadena de control](parte1/03_estandares.md)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 
@@ -15,6 +16,7 @@ Con Python 3.11 o posterior, guardar el ZIP original sin descomprimir en `data/d
 python -m unittest discover -s tests -v
 python -m src.perfil
 python -m src.indicadores
+python -m src.control
 ```
 
 Los originales son de uso exclusivo de la evaluación. Se conservan fuera de Git. Los resultados se presentan agregados. Trabajo en curso.
