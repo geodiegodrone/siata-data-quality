@@ -1,0 +1,78 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIATA · revisión de calidad</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial;color:#163249;background:#f2f6f8}
+header{background:#12354a;color:white;padding:16px 4%;display:flex;align-items:center;gap:22px}
+header b{letter-spacing:2px;margin-right:auto}button,select{border:1px solid #b1c8d2;border-radius:6px;padding:8px;font:inherit;background:white;color:#163249;cursor:pointer}
+button[aria-pressed=true]{background:#a2f0dc}main{max-width:1180px;margin:auto;padding:0 4%}h1{font-size:26px;margin-bottom:8px}
+section{background:white;padding:18px;border-radius:10px;overflow:auto}
+label{display:inline-block;margin:0 13px 10px 0;font-size:14px}select{margin-left:6px}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px;border-bottom:1px solid #dce6ec}th{background:#eaf2f7}
+strong{color:#006859}svg{width:100%;min-width:640px;display:block}p{line-height:1.4}header{flex-wrap:wrap}
+</style>
+<header><b>SIATA / CALIDAD</b>Histórico · COT <button id="events">Episodios</button><button id="lags">Relaciones</button></header>
+<main><h1 id="title">Cargando resultados…</h1><p id="hint"></p><section><div id="filters"></div><div id="view"></div></section></main>
+<script>
+const el=id=>document.getElementById(id)
+function select(id,label,items){
+  const wrap=document.createElement('label'), control=document.createElement('select')
+  wrap.textContent=label
+  control.id=id
+  for(const item of new Set(items))control.add(new Option(item,item))
+  wrap.append(control);el('filters').append(wrap)
+  return control
+}
+function start(tab,title,hint){
+  for(const id of ['events','lags'])el(id).setAttribute('aria-pressed',id===tab)
+  el('title').textContent=title;el('hint').textContent=hint;el('filters').replaceChildren()
+}
+async function read(path){
+  const r=await fetch(path)
+  if(!r.ok)throw Error(path)
+  return r.text()
+}
+async function init(){
+ const data=JSON.parse(await read('../anomalias/eventos.json'))
+ const curves=(await read('../relaciones/resultados.md')).split('## Curvas completas')[1].trim().split('\n').slice(2).map(row=>row.split('|').slice(1,-1).map(s=>s.trim()))
+ el('events').onclick=()=>{
+   start('events','¿Qué episodios requieren inspección?','Marzo y abril de 2026 · Los tipos son hipótesis. IF identifica casos inusuales mediante Isolation Forest.')
+   const controls=['estacion','tipo','severidad','motivo'].map((key,i)=>[key,select(key,['Estación','Tipo','Severidad','Detección'][i],['Todos',...data.map(d=>d[key])])])
+   let offset=0
+   function show(){
+     const rows=data.filter(d=>controls.every(([k,c])=>c.value==='Todos'||c.value===d[k]))
+     el('view').innerHTML='<p><strong>'+rows.length+' episodios</strong> · Orden cronológico · Página '+(offset/8+1)+'</p><table><thead><tr><th>Inicio local<th>Estación<th>Minutos<th>Tipo probable<th>Detección<th>Severidad</tr></thead><tbody></tbody></table><p><button id="prev">Anterior</button> <button id="next">Siguiente</button></p>'
+     for(const d of rows.slice(offset,offset+8)){
+       const tr=document.querySelector('tbody').insertRow()
+       for(const v of [d.inicio.slice(0,16).replace('T',' '),d.estacion,d.minutos,d.tipo,d.motivo,d.severidad])tr.insertCell().textContent=v
+     }
+     el('prev').disabled=!offset;el('next').disabled=offset+8>=rows.length
+     el('prev').onclick=()=>{offset-=8;show()};el('next').onclick=()=>{offset+=8;show()}
+   }
+   el('filters').onchange=()=>{offset=0;show()};show()
+ }
+ data.sort((a,b)=>a.inicio.localeCompare(b.inicio))
+ el('lags').onclick=()=>{
+   start('lags','¿Qué cambia al retirar el ciclo diario?','Diciembre de 2025 a abril de 2026 · Un desfase positivo compara la primera variable con la segunda horas después.')
+   const names={radiacion:'Radiación 6004',t:'Temperatura 367',nivel:'Nivel 803',p1:'Lluvia 35'}
+   const pair=r=>names[r[0]]+' → '+names[r[1]]
+   const p=select('pair','Variables',curves.map(pair)), method=select('method','Medida',['Pearson','Spearman'])
+   function show(){
+     let svg='<svg viewBox="0 0 940 272" role="img" aria-label="Correlación por horas de desfase">'
+     const x=k=>470+65*k,y=v=>125-110*v
+     for(const v of [-1,-.5,0,.5,1])svg+='<text x="8" y="'+(y(v)+5)+'">'+v+'</text><path stroke="#b6c9d2" d="M70 '+y(v)+'h810"/>'
+     for(let k=-6;k<=6;k++)svg+='<text text-anchor="middle" x="'+x(k)+'" y="260">'+k+' h</text>'
+     for(const [label,color,dash] of [['Original','#965017','8 5'],['Ajustada','#006e81','none']]){
+       const points=curves.filter(r=>pair(r)===p.value&&r[2]===label)
+       const val=r=>Number(r[5+method.selectedIndex])
+       svg+='<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-dasharray="'+dash+'" points="'+points.map(r=>x(r[3])+','+y(val(r))).join(' ')+'"/>'
+       for(const r of points)svg+='<circle fill="'+color+'" cx="'+x(r[3])+'" cy="'+y(val(r))+'" r="4"><title>'+label+' · '+r[3]+' h · '+val(r).toFixed(3)+' · '+r[4]+' pares</title></circle>'
+     }
+     el('view').innerHTML='<p style="color:#965017">– – Original &nbsp; <strong style="color:#006e81">━━ Ajustada por mes y hora</strong></p>'+svg+'</svg>'
+   }
+   el('filters').onchange=show;show()
+ }
+ el('events').click()
+}
+init().catch(()=>el('title').textContent='Inicie el servidor desde parte2 según el README')
+</script></html>
