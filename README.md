@@ -9,6 +9,7 @@
 - [Auditoría del acceso público](parte1/05_auditoria.md) · [Informe en dos páginas](parte1/05_auditoria.pdf)
 - [Alerta temprana, referentes y riesgos adicionales](parte1/06_alertas.md)
 - [Parte 2 · A1–A6 · Análisis exploratorio](parte2/eda/README.md)
+- [Parte 2 · B1–B6 · Modelado y validación temporal](parte2/modelos/README.md)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 
@@ -23,6 +24,7 @@ python -m src.perfil
 python -m src.indicadores
 python -m src.control
 python -m src.eda
+python -m src.modelos
 ```
 
 Los originales son de uso exclusivo de la evaluación. Se conservan fuera de Git. Los resultados se presentan agregados. Trabajo en curso.

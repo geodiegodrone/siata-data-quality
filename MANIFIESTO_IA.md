@@ -17,3 +17,5 @@ En la revisión de 1.9 se documentó la ubicación de salida de la conexión com
 Para A1–A6 se utilizó Codex para programar y ejecutar el análisis, preparar tablas y figuras, revisar conteos y redactar interpretaciones. Se corrigió la identificación de las horas con más ausencias al contrastar el texto con la tabla. Se mantuvo el horario registrado para no imponer una zona sin metadatos.
 
 En la ampliación de A, Codex implementó el contraste de 24 desplazamientos por mes, convirtió 6004 a hora colombiana, probó límites temporales y regeneró las figuras. El contraste solar reemplaza la decisión preliminar de conservar el reloj sin ajuste para el análisis. Los archivos de entrada permanecen intactos.
+
+En B se utilizó Codex para implementar la agregación, descomposición, evaluación secuencial y pruebas. La baja cobertura en lluvia y radiación motivó comparar calibraciones por grupos. Se conservaron resultados desfavorables y referencias ingenuas para explicitar límites operativos.

@@ -99,6 +99,19 @@ La salida de red se identificó en Japón. Sin una comparación simultánea desd
 
 🟢 Ajuste aplicado a 6004. [Prueba solar mensual](parte2/eda/reloj.md) y [pruebas de zona, límites e integración](tests/test_reloj.py). Se conservan originales y se limita la comparación al soporte común. Las unidades sin ficha se identifican como inferidas.
 
+## Parte 2 · [Tarea B](parte2/modelos/README.md)
+
+| Literal | Revisión | Evidencia |
+|---|---|---|
+| B1 | 🟢 Cumple | Cuatro elecciones justificadas, agregación y faltantes por variable |
+| B2 | 🟢 Cumple | [Descomposición](parte2/modelos/componentes.png), momentos mensuales y autocorrelación |
+| B3 | 🟢 Cumple | [Dos familias y modelo de lluvia en dos etapas](src/modelos.py) |
+| B4 | 🟢 Cumple | [Métricas mensuales y conjuntas](parte2/modelos/resultados.md) y [prueba temporal](tests/test_modelos.py) |
+| B5 | 🟢 Cumple | [Intervalos](parte2/modelos/pronosticos.png), ancho y cobertura global y condicionada |
+| B6 | 🟢 Cumple | Decisión y límites por uso para cuatro variables |
+
+La evaluación documenta subcobertura en situaciones críticas. Cumplir el análisis no acredita seguridad operativa.
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
@@ -110,7 +123,7 @@ La salida de red se identificó en Japón. Sin una comparación simultánea desd
 | 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | 🟢 Revisado en geoportal y tutorial |
 | 1 | 25 | 1.10 a–d, 1.11 y 1.12 | 🟢 Revisado |
 | 2 | 15 | A1–A6 | 🟢 Revisado |
-| 2 | 20 | B1–B6 por archivo | Pendiente |
+| 2 | 20 | B1–B6 por archivo | 🟢 Revisado |
 | 2 | 15 | C1–C5 | Pendiente |
 | 2 | 10 | D1–D5 | Pendiente |
 | 2 | 20 | E1–E6 | Parcial |
