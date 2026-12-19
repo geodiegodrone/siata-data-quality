@@ -4,23 +4,36 @@ El corte oficial es 80/100 por parte. Los pesos 40 % y 60 % no compensan una par
 
 | Literal | Evidencia revisada | Resultado y riesgo residual |
 |---|---|---|
-| 1.1 a | [Marco](parte1/01_marco.md), cuatro dimensiones ISO con decisión y verificación | Cubierto. La actualidad histórica exige tiempos de recepción. |
-| 1.1 b | Marco, tres niveles de responsabilidad | Cubierto. Distingue exactitud, calibración y trazabilidad. |
-| 1.1 c | Marco, colector obstruido | Cubierto. Considera falla común y variabilidad espacial. |
-| 1.2 | Marco, siete filas por tres niveles y dos transiciones | Cubierto. Las unidades de lluvia siguen condicionadas al catálogo. |
-| 1.3 I | [Fichas](parte1/02_indicadores.md), disponibilidad | Cubierto. Se contrastó conteo por filas con minutos disponibles. |
-| 1.3 II | Fichas, dominio | Cubierto. Umbrales propuestos pendientes de validación operacional. |
-| 1.3 III | Fichas, cambios temporales | Cubierto. Exige histórico de referencia y control de intermitencia. |
-| 1.4 | [Código](src/perfil.py) y [pruebas](tests/test_perfil.py) | Cuatro pruebas aprobadas y cuatro prefijos SHA-256 coincidentes. |
+| 1.1 a | [Marco](parte1/01_marco.md), cuatro dimensiones ISO con decisión y verificación | 🟢 Cumple. La actualidad histórica exige tiempos de recepción. |
+| 1.1 b | Marco, tres niveles de responsabilidad | 🟢 Cumple. Distingue exactitud, calibración y trazabilidad. |
+| 1.1 c | Marco, colector obstruido | 🟢 Cumple. Considera falla común y variabilidad espacial. |
+| 1.2 | Marco, siete filas por tres niveles y dos transiciones | 🟢 Cumple. Las unidades de lluvia siguen condicionadas al catálogo. |
+| 1.3 I | [Fichas](parte1/02_indicadores.md), disponibilidad | 🟢 Cumple. Se contrastó conteo por filas con minutos disponibles. |
+| 1.3 II | Fichas, dominio | 🟢 Cumple. Umbrales propuestos pendientes de validación operacional. |
+| 1.3 III | Fichas, cambios temporales | 🟢 Cumple. Exige histórico de referencia y control de intermitencia. |
+| 1.4 | [Código](src/perfil.py) y [pruebas](tests/test_perfil.py) | 🟢 Cumple. Once pruebas aprobadas y cuatro prefijos SHA-256 coincidentes. |
 
 En 1.3 se revisaron para cada ficha dimensión, objetivo, fórmula, unidad, periodicidad, fuente, agregación, semáforo justificado, responsable, acción y sesgo. Se corrigió el riesgo de sobreestimar cobertura al contar registros repetidos dentro del minuto. Pendiente revisión personal del candidato.
 
-## Control de bloques
+## Verificación complementaria de los bloques 2.1 y 2.2
+
+| Control | Resultado | Evidencia |
+|---|---|---|
+| Ejemplo cuantitativo de aptitud para el uso | 🟢 Cumple | 367, validez completa y 43 minutos ausentes |
+| Fichas independientes con los ocho campos | 🟢 Cumple | [Tablas I, II y III](parte1/02_indicadores.md) |
+| Semáforos alcanzables y justificados | 🟢 Cumple | Pruebas de 60 y 1.440 observaciones y casos sin base |
+| Comparación de umbrales | 🟢 Cumple | Tres percentiles con separación temporal y conteo de horas críticas |
+| Fechas inválidas y zonas horarias | 🟢 Cumple | [Pruebas de rechazo y equivalencia UTC](tests/test_perfil.py) |
+| Dominio, discontinuidad y viento circular | 🟢 Cumple | [Pruebas de indicadores](tests/test_indicadores.py) |
+
+El verde acredita el requisito evaluado. La calibración en producción y la evaluación externa quedan fuera del alcance de esta revisión. Los resultados se reproducen con los comandos del README.
+
+## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
 |---|---:|---|---|
-| 1 | 15 | 1.1 a–c y 1.2 | Revisado |
-| 1 | 20 | 1.3 y 1.4 | Revisado |
+| 1 | 15 | 1.1 a–c y 1.2 | 🟢 Revisado |
+| 1 | 20 | 1.3 y 1.4 | 🟢 Revisado |
 | 1 | 10 | 1.5 y 1.6 | Pendiente |
 | 1 | 15 | 1.7 a–i, tabla y 1.8 | Pendiente |
 | 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | Pendiente |
