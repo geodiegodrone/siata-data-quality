@@ -1,0 +1,35 @@
+# Auditoría de cobertura · versión 1.1 del enunciado
+
+El corte oficial es 80/100 por parte. Los pesos 40 % y 60 % no compensan una parte insuficiente. Objetivo interno por bloque ≥90 %. Para revisar cada literal se exige respuesta directa, evidencia o fundamento, aplicación operativa y límites explícitos. Un faltante abre una corrección. La revisión interna documenta cobertura y riesgos, sin atribuir calificaciones al evaluador.
+
+| Literal | Evidencia revisada | Resultado y riesgo residual |
+|---|---|---|
+| 1.1 a | [Marco](parte1/01_marco.md), cuatro dimensiones ISO con decisión y verificación | Cubierto. La actualidad histórica exige tiempos de recepción. |
+| 1.1 b | Marco, tres niveles de responsabilidad | Cubierto. Distingue exactitud, calibración y trazabilidad. |
+| 1.1 c | Marco, colector obstruido | Cubierto. Considera falla común y variabilidad espacial. |
+| 1.2 | Marco, siete filas por tres niveles y dos transiciones | Cubierto. Las unidades de lluvia siguen condicionadas al catálogo. |
+| 1.3 I | [Fichas](parte1/02_indicadores.md), disponibilidad | Cubierto. Se contrastó conteo por filas con minutos disponibles. |
+| 1.3 II | Fichas, dominio | Cubierto. Umbrales propuestos pendientes de validación operacional. |
+| 1.3 III | Fichas, cambios temporales | Cubierto. Exige histórico de referencia y control de intermitencia. |
+| 1.4 | [Código](src/perfil.py) y [pruebas](tests/test_perfil.py) | Cuatro pruebas aprobadas y cuatro prefijos SHA-256 coincidentes. |
+
+En 1.3 se revisaron para cada ficha dimensión, objetivo, fórmula, unidad, periodicidad, fuente, agregación, semáforo justificado, responsable, acción y sesgo. Se corrigió el riesgo de sobreestimar cobertura al contar registros repetidos dentro del minuto. Pendiente revisión personal del candidato.
+
+## Control de bloques
+
+| Parte | Puntos posibles | Alcance | Estado |
+|---|---:|---|---|
+| 1 | 15 | 1.1 a–c y 1.2 | Revisado |
+| 1 | 20 | 1.3 y 1.4 | Revisado |
+| 1 | 10 | 1.5 y 1.6 | Pendiente |
+| 1 | 15 | 1.7 a–i, tabla y 1.8 | Pendiente |
+| 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | Pendiente |
+| 1 | 25 | 1.10 a–d, 1.11 y 1.12 | Pendiente |
+| 2 | 15 | A1–A6 | Perfil parcial |
+| 2 | 20 | B1–B6 por archivo | Pendiente |
+| 2 | 15 | C1–C5 | Pendiente |
+| 2 | 10 | D1–D5 | Pendiente |
+| 2 | 20 | E1–E6 | Parcial |
+| 2 | 20 | F1–F7 y diseño | Pendiente |
+
+Antes de entregar, reproducir desde un clon limpio, verificar historial sin datos crudos, revisar manifiesto, capturas y resumen de dos páginas, comprobar acceso público y hora de los commits.
