@@ -1,0 +1,20 @@
+body{font-family:system-ui,sans-serif;background:#f3f6fa;color:#152f44}
+header{padding:14px max(4%,calc(50% - 540px));gap:8px;background:#102f45}
+header button{background:transparent;color:white;border-color:transparent}
+header button[aria-pressed=true]{color:#103942}
+button:hover{border-color:#13a498}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c76a00}
+main{padding:0 3% 36px}section{border:1px solid #dce6ec;box-shadow:0 4px 14px #10324908}
+input{padding:7px;color:inherit;border:1px solid #adbfce;border-radius:6px;font:inherit;margin-left:6px}
+.badge{display:inline-block;padding:4px 8px;font-weight:650;border-radius:6px;font-size:13px;background:#edf2f6}
+.ok{background:#d9f4ec;color:#005545}.warn{background:#fff0c4;color:#774006}.bad{background:#fce2e7;color:#8b183d}
+small{font-size:13px;color:#435e70;display:block;margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 18px}
+.cards div{background:#edf5fa;padding:13px;border-radius:8px;font-size:14px}
+.cards b{font-size:22px;display:block;margin-top:3px}
+td{font-variant-numeric:tabular-nums;font-size:14px}
+#chart{overflow:auto}#chart svg{min-width:800px}
+#chart line{stroke:#dce4ec}#chart text{font:13px system-ui;fill:#20394e}
+#detail{background:#eef6f6;padding:12px;border-radius:6px}
+#cursor{width:96%;accent-color:#006c7a}
+@media(max-width:760px){header b{width:100%}header{gap:2px}header button{font-size:13px;padding:6px}section{padding:10px}h1{font-size:22px}td,th{padding:6px}}
