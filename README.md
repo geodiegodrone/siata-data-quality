@@ -8,18 +8,21 @@
 - [Arquitectura híbrida y flujo Git](parte1/04_arquitectura.md)
 - [Auditoría del acceso público](parte1/05_auditoria.md) · [Informe en dos páginas](parte1/05_auditoria.pdf)
 - [Alerta temprana, referentes y riesgos adicionales](parte1/06_alertas.md)
+- [Parte 2 · A1–A6 · Análisis exploratorio](parte2/eda/README.md)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 
 ## Reproducción
 
-Con Python 3.11 o posterior, guardar el ZIP original sin descomprimir en `data/datos_prueba_tecnica_SIATA.zip`. Ejecutar desde la raíz con la biblioteca estándar.
+Con Python 3.11 o posterior, guardar el ZIP original sin descomprimir en `data/datos_prueba_tecnica_SIATA.zip`. Ejecutar desde la raíz en un entorno virtual con el paquete de zonas horarias del sistema instalado.
 
 ```sh
+python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python -m src.perfil
 python -m src.indicadores
 python -m src.control
+python -m src.eda
 ```
 
 Los originales son de uso exclusivo de la evaluación. Se conservan fuera de Git. Los resultados se presentan agregados. Trabajo en curso.

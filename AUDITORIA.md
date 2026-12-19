@@ -86,6 +86,19 @@ La salida de red se identificó en Japón. Sin una comparación simultánea desd
 | 1.11 | 🟢 Cumple | IDEAM y NOAA, seis dimensiones, cuatro fuentes y tres prácticas con beneficio, esfuerzo y riesgo |
 | 1.12 | 🟢 Cumple | Cuatro riesgos ordenados con acciones, responsables y verificación |
 
+## Parte 2 · [Tarea A](parte2/eda/README.md)
+
+| Literal | Revisión | Evidencia |
+|---|---|---|
+| A1 | 🟢 Cumple | [Tipos, rangos, ausencias, centinelas y regularidad](parte2/eda/perfil.md) |
+| A2 | 🟢 Cumple | [Rachas, duración y minutos afectados por hora y mes](parte2/eda/huecos.md) |
+| A3 | 🟢 Cumple | [Doce variables y distribución condicionada por calidad](parte2/eda/distribuciones.md) |
+| A4 | 🟢 Cumple | [Perfiles horarios, semanales, mensuales y pendientes](parte2/eda/ciclos.md), límites de inferencia estacional |
+| A5 | 🟢 Cumple | [Reglas físicas, relaciones internas y sensibilidad al reloj](parte2/eda/contrastes.md) |
+| A6 | 🟢 Cumple | Cinco hallazgos con evidencia, impacto y acción en el informe |
+
+La zona de 6004 y las unidades son hipótesis por confirmar. Conservar los relojes originales y documentar sensibilidad antes de modelar o estimar rezagos.
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
@@ -96,7 +109,7 @@ La salida de red se identificó en Japón. Sin una comparación simultánea desd
 | 1 | 15 | 1.7 a–i, tabla y 1.8 | 🟢 Revisado |
 | 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | 🟢 Revisado en geoportal y tutorial |
 | 1 | 25 | 1.10 a–d, 1.11 y 1.12 | 🟢 Revisado |
-| 2 | 15 | A1–A6 | Perfil parcial |
+| 2 | 15 | A1–A6 | 🟢 Revisado |
 | 2 | 20 | B1–B6 por archivo | Pendiente |
 | 2 | 15 | C1–C5 | Pendiente |
 | 2 | 10 | D1–D5 | Pendiente |

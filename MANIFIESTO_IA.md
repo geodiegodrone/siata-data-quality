@@ -13,3 +13,5 @@ En 1.7 y 1.8 se utilizó Codex para comparar dependencias de la operación local
 Para 1.9 Codex contrastó el HTML del geoportal y del tutorial, preparó la matriz y verificó la paginación. El error de conexión al repositorio se registró como límite de la revisión y se excluyó de la priorización.
 
 En la revisión de 1.9 se documentó la ubicación de salida de la conexión como posible factor sin atribuirle causalidad. En 1.10–1.12 Codex consultó las fuentes de OMM, IDEAM y NOAA, estructuró la comparación y propuso indicadores y riesgos. Se distinguieron indicadores que exigen bitácoras externas de resultados calculables con los CSV.
+
+Para A1–A6 se utilizó Codex para programar y ejecutar el análisis, preparar tablas y figuras, revisar conteos y redactar interpretaciones. Se corrigió la identificación de las horas con más ausencias al contrastar el texto con la tabla. Se mantuvo el horario registrado para no imponer una zona sin metadatos.
