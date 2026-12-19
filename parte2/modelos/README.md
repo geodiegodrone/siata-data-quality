@@ -34,15 +34,44 @@ Se contrastan media, desviación estándar y correlaciones de Pearson a 1 y 24 h
 
 ## B3. Dos enfoques y referencia
 
-Ambos enfoques reciben la misma variable rezagada 1, 2, 3, 24 y 48 horas y seno y coseno del primer y segundo armónico diario. Se fijan los parámetros para la comparación y se omiten sensores externos para evitar dependencias de sincronización.
+Ambos enfoques reciben la misma variable rezagada 1, 2, 3, 24 y 48 horas y seno y coseno del primer y segundo armónico diario. Se ajustan los hiperparámetros con validación interna y se omiten sensores externos para evitar dependencias de sincronización.
 
-1. **Lineal.** Autorregresión con Ridge (penalización 10) sobre predictores estandarizados dentro del entrenamiento. La regularización reduce la inestabilidad entre rezagos correlacionados.
-2. **Bosque.** Random Forest con 80 árboles, mínimo de cinco muestras por hoja y semilla 42. Permite interacciones no lineales entre hora y estado reciente, con capacidad limitada para extrapolar.
+1. **Lineal.** Autorregresión con Ridge sobre predictores estandarizados dentro del entrenamiento. La regularización reduce la inestabilidad entre rezagos correlacionados.
+2. **Bosque.** Random Forest con 80 árboles, mínimo de muestras por hoja seleccionado en cada corte y semilla 42. Permite interacciones no lineales entre hora y estado reciente, con capacidad limitada para extrapolar.
 3. **Base ingenua.** Última hora para temperatura y nivel, misma hora del día previo para radiación y cero para lluvia.
 
-En P1, cada candidato separa ocurrencia e intensidad. Regresión logística o bosque clasificador estima P(P1 > 0). Ridge o bosque regresor ajustado solo a horas húmedas estima la intensidad condicional. El producto es la cantidad esperada. Se truncan a cero las cantidades negativas de lluvia y radiación. En una historia totalmente seca se devuelve cero.
+En P1, cada candidato separa ocurrencia e intensidad. Regresión logística o bosque clasificador estima P(P1 > 0). Ridge o bosque regresor ajustado solo a horas húmedas estima la intensidad condicional. El producto es la cantidad esperada. Se truncan a cero las cantidades negativas de lluvia y radiación. Con historial de ajuste seco se pronostica cero. Si faltan positivos en toda la validación interna, el ajuste de intensidad se detiene explícitamente.
 
 ## B4. Validación de origen móvil
+
+### Validación cruzada temporal anidada
+
+**Unidad de predicción.** Para estimar la hora t, los últimos datos admisibles pertenecen a t−1. Dentro de cada semana de validación se actualizan los rezagos al cerrar cada hora. El modelo permanece congelado durante la semana. La operación presupone disponibilidad inmediata al cierre. Con un retraso de telemetría habría que desplazar los predictores o aumentar la separación entre entrenamiento y evaluación.
+
+**Selección interna.** Para cada inicio de mes M, se reserva una semana consecutiva en cada uno de tres pliegues. El entrenamiento comienza siempre en diciembre y termina justo antes de la semana reservada. Las fechas de corte se fijan sobre el calendario colombiano, incluso con horas faltantes. El escalado se aprende dentro de cada entrenamiento. La variable objetivo horaria no se solapa con la siguiente, por lo que se utiliza separación de cero horas.
+
+| Pliegue | Fin exclusivo del ajuste | Validación semiabierta | Ejemplo para abril |
+|---|---|---|---|
+| 1 | M − 21 días | [M − 21, M − 14) | 11–17 de marzo |
+| 2 | M − 14 días | [M − 14, M − 7) | 18–24 de marzo |
+| 3 | M − 7 días | [M − 7, M) | 25–31 de marzo |
+
+**Espacio de búsqueda exhaustiva.** Se incluyen los parámetros previos como candidatos y como controles externos fijos.
+
+| Estimador | Valores explorados | Criterio interno |
+|---|---|---|
+| Ridge | α en 0,01 / 0,1 / 1 / 10 / 100 / 1.000 | Error cuadrático medio |
+| Logística de ocurrencia | C en 0,001 / 0,01 / 0,1 / 1 / 10 / 100 | Brier |
+| Bosque regresor | Hoja mínima 2, 5 o 15 × máximo de atributos raíz cuadrada o totalidad | Error cuadrático medio |
+| Bosque clasificador | Misma cuadrícula de seis combinaciones | Brier |
+
+La penalización controla la sensibilidad a rezagos correlacionados. En el bosque, el tamaño de hoja regula el suavizado y el número de atributos controla la diversidad de árboles. Se mantienen 80 árboles y semilla 42 para comparar configuraciones al mismo costo aproximado. En lluvia se selecciona el clasificador sobre todas las horas y el regresor sobre las húmedas. Así se distinguen los errores de ocurrencia e intensidad. El producto de ambas estimaciones se evalúa en la ventana externa. Esta estrategia no garantiza minimizar conjuntamente el error del producto.
+
+La pérdida media agrupa todos los errores individuales de los tres pliegues, ponderando cada semana por sus horas evaluables. Un empate exacto se resuelve por orden de la cuadrícula. Se vuelve a ajustar la configuración elegida con toda la historia anterior a M. [Resultados de cada combinación, tamaños de muestra y ganadores](busqueda.md).
+
+**Evaluación externa.** El procedimiento se ejecuta para enero (calibración inicial) y para febrero, marzo y abril (tres meses de prueba secuencial). Cada mes usa las decisiones y observaciones disponibles hasta ese momento. El radio se calcula con los errores externos del mes anterior, aunque hayan cambiado los parámetros. Esto reproduce la recalibración mensual y permite que un cambio de régimen deteriore la cobertura. En la selección de intensidad para enero hubo 8, 10 y 0 horas húmedas por semana. El tercer pliegue seco no aporta error de intensidad y se señala con un guion. Sí cuenta para evaluar ocurrencia. En los tres cortes de prueba todas las semanas aportaron positivos. Los tres meses de prueba ya se analizaron en la versión anterior, así que la comparación es retrospectiva y no constituye una prueba ciega independiente.
+
+**Incertidumbre de la diferencia.** Se compara el RMSE ajustado menos el fijo en las mismas horas. Se remuestrean 2.000 veces bloques móviles completos de 168 horas con reemplazo y semilla 42, conservando emparejados los errores y huecos en su posición dentro del bloque. Se extraen suficientes semanas completas para cubrir la duración original y se informan los percentiles 2,5 y 97,5 de las diferencias. Un intervalo que incluye cero deja abierta la dirección de la mejora. El remuestreo aproxima dependencia semanal sin reentrenar modelos. Pocos meses, estacionalidad y extremos concentrados limitan su interpretación. [Comparación pareada](comparacion.md).
 
 Cada hora avanza el origen y se actualizan los rezagos con observaciones ya cerradas. Al comenzar cada mes se reentrena con toda la historia anterior. Diciembre inicia el ajuste, enero genera errores de calibración y febrero, marzo y abril forman la evaluación secuencial. Por ejemplo, marzo utiliza parámetros ajustados hasta febrero y errores de febrero obtenidos con el ajuste anterior. Ningún rezago usa el propio objetivo. Una prueba altera el futuro y comprueba que predicciones, escala e intervalos hasta el corte permanecen idénticos.
 
@@ -50,10 +79,12 @@ MAE promedia errores absolutos y RMSE es la raíz del error cuadrático medio. M
 
 | Variable | N | MAE base / lineal / bosque | RMSE base / lineal / bosque | MASE base / lineal / bosque |
 |---|---:|---|---|---|
-| t | 2.131 | 0,754 / 0,436 / 0,435 | 1,101 / 0,721 / 0,723 | 1,020 / 0,590 / 0,589 |
-| nivel | 2.113 | 2,333 / 2,532 / 3,085 | 17,527 / 16,506 / 17,614 | 1,117 / 1,198 / 1,471 |
-| radiacion | 2.026 | 84,48 / 58,02 / 51,50 | 174,90 / 103,31 / 101,59 | 1,109 / 0,762 / 0,676 |
-| p1 | 2.125 | 0,231 / 0,377 / 0,342 | 1,724 / 1,703 / 1,663 | 0,690 / 1,125 / 1,021 |
+| t | 2.131 | 0,754 / 0,430 / 0,434 | 1,101 / 0,718 / 0,721 | 1,020 / 0,582 / 0,586 |
+| nivel | 2.113 | 2,333 / 2,533 / 3,643 | 17,527 / 16,507 / 19,682 | 1,117 / 1,199 / 1,761 |
+| radiacion | 2.026 | 84,48 / 57,98 / 53,27 | 174,90 / 103,41 / 103,52 | 1,109 / 0,761 / 0,700 |
+| p1 | 2.125 | 0,231 / 0,375 / 0,346 | 1,724 / 1,679 / 1,663 | 0,690 / 1,119 / 1,033 |
+
+**¿Compensó la búsqueda?** En temperatura se redujo el RMSE de ambas familias, aunque los intervalos de la diferencia incluyen cero. En nivel la configuración previa del bosque fue mejor en la muestra. En radiación el bosque ajustado perdió 1,93 de RMSE frente al fijo (intervalo de la diferencia +0,10 a +4,97). En P1 el modelo lineal redujo el RMSE en 0,024 (intervalo −0,050 a −0,005), pero sin mejorar Brier. Esas dos diferencias son las únicas de ocho que excluyen cero en el remuestreo, sin corrección por comparaciones múltiples. El bosque fijo de radiación conserva ventaja como candidato operativo. Estos resultados desaconsejan sustituir el modelo vigente automáticamente cada mes.
 
 ## B5. Incertidumbre y calibración
 
@@ -63,18 +94,18 @@ La figura ilustra una semana con cambios grandes en nivel. Las métricas incluye
 
 | Serie y método | Cobertura global del intervalo elegido | Prueba de estrés |
 |---|---:|---|
-| t · Lineal | 90,85 % | En 124 horas sobre 25 °C cubre 71,77 %. |
+| t · Lineal | 90,71 % | En 124 horas sobre 25 °C cubre 70,97 %. |
 | nivel · Base | 91,34 % | En 23 horas sobre 100 unidades cubre 47,83 %. |
-| radiacion · Bosque | 90,67 % | Separar 07–17 COT del resto eleva cobertura en esa franja de 77,04 a 89,78 %. |
-| p1 · Bosque | 88,75 % | Separar por probabilidad pronosticada inferior a 0,10 o desde 0,10 eleva cobertura en 186 horas húmedas de 45,70 a 54,30 %. |
+| radiacion · Bosque | 90,47 % | Separar 07–17 COT del resto eleva cobertura en esa franja de 75,84 a 89,18 %. |
+| p1 · Bosque | 85,36 % | Separar por probabilidad pronosticada inferior a 0,10 o desde 0,10 eleva cobertura en 186 horas húmedas de 44,62 a 53,23 %. |
 
-Los cortes de estrés son descriptivos, sin carácter de umbral oficial. En precipitación se acepta una pérdida de cobertura total frente al 89,79 % global para cubrir más episodios húmedos. El ancho medio aumenta de forma útil solo si reduce omisiones relevantes. En radiación el ancho medio de la variante es 213,57 y el diurno 506,52. La dependencia temporal y el cambio de régimen impiden garantizar el 90 %. Se compararon estas variantes en el mismo periodo, por lo que la elección es exploratoria y carece de una evaluación externa independiente.
+Los cortes de estrés son descriptivos, sin carácter de umbral oficial. En precipitación se acepta una pérdida de cobertura total frente al 90,64 % global para cubrir más episodios húmedos. El ancho medio aumenta de forma útil solo si reduce omisiones relevantes. En radiación el ancho medio de la variante es 214,69 y el diurno 509,28. La dependencia temporal y el cambio de régimen impiden garantizar el 90 %. Se compararon estas variantes en el mismo periodo, por lo que la elección es exploratoria y carece de una evaluación externa independiente.
 
 ## B6. Decisión por uso
 
 - **Temperatura.** Elegir Ridge por menor RMSE y sencillez ante la diferencia mínima de MAE con el bosque. Comunicar la menor cobertura en calor alto.
 - **Nivel.** Mantener persistencia para seguimiento ordinario por menor MAE. Ridge reduce RMSE, pero no cubre ninguna de las 23 horas de nivel alto. Ante crecidas, priorizar observaciones y protocolo de vigilancia. Ni la persistencia ni la media horaria sirven como alerta autónoma.
-- **Radiación.** Elegir bosque con calibración por franja. Reduce los tres errores frente a ambas alternativas. Nubosidad súbita y pérdidas de telemetría afectan su desempeño.
-- **Precipitación.** Usar la probabilidad del bosque y presentar la cantidad como expectativa. El pronóstico cero gana en MAE global, pero pierde en Brier (0,0875 frente a 0,0596) y MAE húmedo (2,642 frente a 2,334). Los inicios súbitos de tormenta siguen mal cubiertos. Evitar interpretar un límite superior bajo como garantía de tiempo seco.
+- **Radiación.** Elegir bosque con calibración por franja. El bosque ajustado reduce MAE frente a Ridge con RMSE ligeramente mayor. Para operación se prefiere el bosque fijo de 80 árboles, hoja mínima 5 y todos los atributos, incluido en la búsqueda. Las figuras y métricas principales corresponden a la estrategia mensual ajustada. Nubosidad súbita y pérdidas de telemetría afectan su desempeño.
+- **Precipitación.** Usar la probabilidad del bosque y presentar la cantidad como expectativa. El pronóstico cero gana en MAE global, pero pierde en Brier (0,0875 frente a 0,0601) y MAE húmedo (2,642 frente a 2,364). Los inicios súbitos de tormenta siguen mal cubiertos. Evitar interpretar un límite superior bajo como garantía de tiempo seco.
 
 Reproducir con los [comandos del proyecto](../../README.md). Los datos originales y las predicciones individuales permanecen fuera de Git. Se publican resúmenes y figuras.

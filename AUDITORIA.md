@@ -109,6 +109,8 @@ La salida de red se identificó en Japón. Sin una comparación simultánea desd
 | B4 | 🟢 Cumple | [Métricas mensuales y conjuntas](parte2/modelos/resultados.md) y [prueba temporal](tests/test_modelos.py) |
 | B5 | 🟢 Cumple | [Intervalos](parte2/modelos/pronosticos.png), ancho y cobertura global y condicionada |
 | B6 | 🟢 Cumple | Decisión y límites por uso para cuatro variables |
+| B · Selección temporal | 🟢 Cumple | [Cuadrículas y tres pliegues por corte](parte2/modelos/busqueda.md), incluyendo ambas etapas de lluvia |
+| B · Comparación externa | 🟢 Cumple | [Control fijo y remuestreo por semana](parte2/modelos/comparacion.md), [pruebas de separación temporal](tests/test_seleccion.py) |
 
 La evaluación documenta subcobertura en situaciones críticas. Cumplir el análisis no acredita seguridad operativa.
 
