@@ -250,6 +250,8 @@ def main():
     auditoria(datos,pron,registro)
     informe(datos,pron)
     graficas(datos,pron)
+    from .prevision_panel import guardar
+    guardar(pron)
     return datos, pron
 
 

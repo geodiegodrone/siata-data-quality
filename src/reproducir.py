@@ -21,7 +21,7 @@ def main():
     try:
         for args in [["unittest", "discover", "-s", "tests"]] + [
             ["src." + module] for module in
-            "perfil indicadores control eda modelos anomalias relaciones".split()
+            "perfil indicadores control eda modelos anomalias relaciones panel".split()
         ]:
             subprocess.run([sys.executable, "-m", *args], env=env, check=True)
     finally:
