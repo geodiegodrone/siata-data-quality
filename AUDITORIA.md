@@ -74,6 +74,18 @@ La revisión acredita la cobertura del diseño. La infraestructura, las polític
 
 Alcance de la verificación documental limitado a las páginas públicas consultadas. La descarga efectiva desde datos.siata.gov.co queda sin verificar por HTTP 503 desde el entorno de revisión.
 
+La salida de red se identificó en Japón. Sin una comparación simultánea desde Colombia, la causa geográfica permanece sin confirmar.
+
+## Bloque 2.6 · [Alertas, referentes y vacíos](parte1/06_alertas.md)
+
+| Literal | Revisión | Evidencia |
+|---|---|---|
+| 1.10 a–b | 🟢 Cumple | Objetivo 2027, cuatro pilares de la OMM y efecto directo o indirecto |
+| 1.10 c | 🟢 Cumple | Nivel 803, error, ausencia, demora y pérdida de confianza |
+| 1.10 d | 🟢 Cumple | Dos indicadores con fuentes y limitaciones y ejemplo de comunicación |
+| 1.11 | 🟢 Cumple | IDEAM y NOAA, seis dimensiones, cuatro fuentes y tres prácticas con beneficio, esfuerzo y riesgo |
+| 1.12 | 🟢 Cumple | Cuatro riesgos ordenados con acciones, responsables y verificación |
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
@@ -83,7 +95,7 @@ Alcance de la verificación documental limitado a las páginas públicas consult
 | 1 | 10 | 1.5 y 1.6 | 🟢 Revisado |
 | 1 | 15 | 1.7 a–i, tabla y 1.8 | 🟢 Revisado |
 | 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | 🟢 Revisado en geoportal y tutorial |
-| 1 | 25 | 1.10 a–d, 1.11 y 1.12 | Pendiente |
+| 1 | 25 | 1.10 a–d, 1.11 y 1.12 | 🟢 Revisado |
 | 2 | 15 | A1–A6 | Perfil parcial |
 | 2 | 20 | B1–B6 por archivo | Pendiente |
 | 2 | 15 | C1–C5 | Pendiente |
