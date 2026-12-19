@@ -51,6 +51,8 @@ Para medir concordancia se adopta provisionalmente calidad distinta de 1 como po
 
 ## C4. Clasificación de episodios relevantes
 
+**Criterio de relevancia para C4.** Para priorizar la inspección se consideran relevantes las ausencias, los centinelas y los episodios con al menos una regla activada, con o sin coincidencia del modelo. Equivalen a las prioridades media y alta de C5. Los [1.977 episodios relevantes](../ingenieria/contraste.md) tienen una hipótesis operativa, con 1.172 de prioridad alta y 805 de prioridad media. La categoría orienta la verificación en campo y no acredita la causa. Los 6.070 episodios de prioridad baja se conservan para detectar recurrencias. Entre ellos hay 93 posibles eventos físicos y 5.977 indeterminados. Una prioridad baja no justifica borrar una lectura.
+
 Un episodio agrupa minutos contiguos de la misma estación con idénticos motivos, hipótesis y prioridad. Un cambio de motivo divide una racha. El catálogo cubre marzo y abril en hora colombiana, incluso si falta la etiqueta original. Se detectaron 8.047 episodios. Las categorías describen hipótesis para decidir cómo tratar los datos. Los CSV no contienen diagnósticos de campo.
 
 | Hipótesis | Evidencia y ejemplo COT | Tratamiento |

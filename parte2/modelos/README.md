@@ -101,6 +101,12 @@ La figura ilustra una semana con cambios grandes en nivel. Las métricas incluye
 
 Los cortes de estrés son descriptivos, sin carácter de umbral oficial. En precipitación se acepta una pérdida de cobertura total frente al 90,64 % global para cubrir más episodios húmedos. El ancho medio aumenta de forma útil solo si reduce omisiones relevantes. En radiación el ancho medio de la variante es 214,69 y el diurno 509,28. La dependencia temporal y el cambio de régimen impiden garantizar el 90 %. Se compararon estas variantes en el mismo periodo, por lo que la elección es exploratoria y carece de una evaluación externa independiente.
 
+### Qué ocurre al superar la banda
+
+El [contraste reproducible](../ingenieria/contraste.md) distingue los errores por dirección. De 23 horas con nivel superior a 100, ocho quedaron por encima de la banda de persistencia y cuatro por debajo. Estas horas se concentran en solo cinco días. Tratarlas como 23 eventos independientes exageraría la evidencia. En P1, el bosque dejó 78 de las 186 horas húmedas por encima del límite superior y nueve por debajo. En consecuencia, una banda baja no descarta precipitación importante.
+
+Los subconjuntos de nivel alto y lluvia se definen con la observación posterior, por lo que sirven para auditar fallos y no para seleccionar el intervalo al emitirlo. La estimación mensual usa solo datos previos, pero la elección final entre estrategias comparadas en los mismos meses es retrospectiva. Para habilitar un cambio operativo se propone congelar la estrategia antes de la siguiente temporada y medir por episodio las omisiones, las falsas alarmas y el ancho del intervalo frente al procedimiento vigente.
+
 ## B6. Decisión por uso
 
 - **Temperatura.** Elegir Ridge por menor RMSE y sencillez ante la diferencia mínima de MAE con el bosque. Comunicar la menor cobertura en calor alto.

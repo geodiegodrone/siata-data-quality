@@ -6,6 +6,18 @@ Si aparece el aviso de contenido externo de raw.githack.com, seleccione **Open t
 
 ¿Qué tan confiable es una medición para emitir una alerta? El análisis distingue la llegada de un registro, la disponibilidad de una medición y su aptitud para la decisión.
 
+## Tres decisiones para el turno
+
+| Prioridad | Evidencia | Acción |
+|---|---|---|
+| Vigilar el nivel de 803 | En 8 de 23 horas de nivel alto la lectura superó el límite superior del pronóstico de referencia. | Contrastar las lecturas con otra fuente y mantener la vigilancia directa. |
+| Recuperar la telemetría | En 6004 faltaron 1.752 minutos seguidos pese a una cobertura global superior al 98 %. | Verificar el búfer de respaldo y alertar por duración del corte. |
+| Evitar descartar lluvia en 35 | En 78 de 186 horas húmedas el acumulado P1 superó la banda del bosque. | Consultar las observaciones y contrastar los dos canales antes de comunicar tiempo seco. |
+
+[Resumen ejecutivo de dos páginas](parte2/ingenieria/resumen.pdf) · [Contraste de pronósticos y episodios](parte2/ingenieria/contraste.md) · [Duración de los cortes](parte2/eda/huecos.md)
+
+## Índice de la entrega
+
 - [Marco conceptual y niveles de procesamiento](parte1/01_marco.md)
 - [Indicadores de calidad](parte1/02_indicadores.md)
 - [Normas y cadena de control](parte1/03_estandares.md)
@@ -49,6 +61,8 @@ Los originales son de uso exclusivo de la evaluación y se conservan fuera de Gi
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory parte2
 ```
+
+Para verificar las cifras del tablero sin el ZIP, ejecutar `python -m src.contraste`. La comprobación utiliza únicamente la biblioteca estándar de Python y falla si detecta diferencias con los tamaños de muestra, errores absolutos medios o coberturas publicados en B, o si encuentra episodios relevantes sin hipótesis. La prueba de integración compara el resultado con la tabla versionada.
 
 Para reconstruir el PDF con capturas, instalar las dependencias opcionales. Si Chromium ya está en el PATH, se puede omitir la instalación del navegador.
 

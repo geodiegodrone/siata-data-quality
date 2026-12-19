@@ -9,11 +9,11 @@ El corte oficial es 80/100 por parte. Los pesos 40 % y 60 % no compensan una par
 | 1.1 c | Marco, colector obstruido | 🟢 Cumple. Considera falla común y variabilidad espacial. |
 | 1.2 | Marco, siete filas por tres niveles y dos transiciones | 🟢 Cumple. Las unidades de lluvia siguen condicionadas al catálogo. |
 | 1.3 I | [Fichas](parte1/02_indicadores.md), disponibilidad | 🟢 Cumple. Se contrastó conteo por filas con minutos disponibles. |
-| 1.3 II | Fichas, dominio | 🟢 Cumple. Umbrales propuestos pendientes de validación operacional. |
+| 1.3 II | Fichas, dominio | 🟢 Cumple. Umbrales de la prueba, sin certificación operativa. |
 | 1.3 III | Fichas, cambios temporales | 🟢 Cumple. Exige histórico de referencia y control de intermitencia. |
 | 1.4 | [Código](src/perfil.py) y [pruebas](tests/test_perfil.py) | 🟢 Cumple. Once pruebas aprobadas y cuatro prefijos SHA-256 coincidentes. |
 
-En 1.3 se revisaron para cada ficha dimensión, objetivo, fórmula, unidad, periodicidad, fuente, agregación, semáforo justificado, responsable, acción y sesgo. Se corrigió el riesgo de sobreestimar cobertura al contar registros repetidos dentro del minuto. Pendiente revisión personal del candidato.
+En 1.3 se revisaron para cada ficha dimensión, objetivo, fórmula, unidad, periodicidad, fuente, agregación, semáforo justificado, responsable, acción y sesgo. Se corrigió el riesgo de sobreestimar cobertura al contar registros repetidos dentro del minuto. El [manifiesto](MANIFIESTO_IA.md) identifica el alcance de la revisión asistida.
 
 ## Verificación complementaria de los bloques 2.1 y 2.2
 
@@ -143,7 +143,7 @@ La evaluación documenta subcobertura en situaciones críticas. Cumplir el anál
 | Literal | Estado | Evidencia |
 |---|---|---|
 | E1 | 🟢 Cumple | [Instrucciones](README.md), historial Git y versiones fijadas en [requirements.txt](requirements.txt) |
-| E2 | 🟢 Cumple | [Módulos](src) y [53 pruebas](tests), incluidas reglas de calidad y casos límite |
+| E2 | 🟢 Cumple | [Módulos](src) y [58 pruebas](tests), incluidas reglas de calidad y casos límite |
 | E3 | 🟢 Cumple | [Verificación del ZIP](src/reproducir.py), originales excluidos de Git y salidas derivadas versionadas |
 | E4 | 🟢 Cumple | [Propuesta breve en AWS](parte2/ingenieria/README.md#e4--producción-en-aws) con operación local, recuperación y promoción controlada |
 | E5 | 🟢 Cumple | [Resumen de dos páginas](parte2/ingenieria/resumen.pdf) con dos capturas funcionales, hallazgos y responsables |
@@ -165,7 +165,7 @@ El análisis de A–D se ejecutó desde un clon limpio con Python 3.12.14. El co
 
 [Pruebas de agregación](tests/test_panel.py) y [navegación en Chromium](src/informe.py). La auditoría evalúa el funcionamiento del semáforo, por lo que una alerta real del sensor se conserva en pantalla.
 
-## Plan de trabajo y pesos
+## Ponderación y cobertura
 
 | Parte | Puntos posibles | Alcance | Estado |
 |---|---:|---|---|
@@ -182,4 +182,22 @@ El análisis de A–D se ejecutó desde un clon limpio con Python 3.12.14. El co
 | 2 | 20 | E1–E6 | 🟢 Revisado |
 | 2 | 20 | F1–F7 y diseño | 🟢 Revisado |
 
-Antes de entregar, reproducir desde un clon limpio, verificar historial sin datos crudos, revisar manifiesto, capturas y resumen de dos páginas, comprobar acceso público y hora de los commits.
+## Cierre por criterio de la sección 4.2
+
+| Criterio | Evidencia de aceptación interna | Alcance |
+|---|---|---|
+| 🟢 Rigor técnico | [Contraste de horas extremas](parte2/ingenieria/contraste.md) y [criterio de relevancia de C4](parte2/anomalias/README.md) | Los subconjuntos definidos con observaciones posteriores sirven para diagnóstico. Una hipótesis de causa requiere validación de campo. |
+| 🟢 Sustento y reproducibilidad | [Pruebas](tests) y [reconstrucción de métricas](src/contraste.py) desde las salidas del tablero | Reproducción completa con el ZIP original. La verificación de productos públicos funciona sin él. |
+| 🟢 Comunicación | [Decisiones de turno](README.md), [resumen ejecutivo](parte2/ingenieria/resumen.pdf) y [panel](parte2/panel/README.md) | Se comprobó la navegación de las cinco vistas, la hora colombiana desde Asia/Tokyo y las dos páginas de cada informe. |
+
+La revisión acredita cobertura y consistencia de la entrega. La nota depende del equipo evaluador. El corte de 80 puntos se aplica a cada parte por separado.
+
+### Comprobación pública de 1.9 · 19 de diciembre de 2026
+
+Se repitieron las solicitudes GET sin autenticación siguiendo redirecciones. Las líneas identifican las respuestas HTML de esta consulta y pueden variar en otras versiones. Para reproducir la búsqueda se puede usar el texto indicado sobre el código fuente.
+
+| Recurso | Respuesta y evidencia |
+|---|---|
+| [Geoportal](https://siata.gov.co/siata_nuevo/) | HTTP 200. Líneas 171–172 del enlace «Descargar información» con destino `#PaginaDeshabilitadaModal` y 2740 con el aviso de deshabilitación temporal. Líneas 595 y 611 con «Acumulado Último Día» y «Acumulado Últimas 72 Horas». |
+| [Tutorial](https://siata.gov.co/sitio_web/index.php/tutoriales) | HTTP 200. Líneas 554–555 de «2 Usuarios» sobre acceso a históricos y 616–617 de «Descargar información» con el canal de contacto. |
+| [Datos](https://datos.siata.gov.co/) | HTTP 503. El intermediario informó `connection timeout`. La prueba documenta el acceso desde este entorno, sin demostrar una caída general, un bloqueo geográfico ni una descarga satisfactoria. |
