@@ -7,3 +7,5 @@ Las ejecuciones documentadas hasta ahora corresponden al asistente. Queda pendie
 En la segunda revisión se utilizó Codex para probar fechas y ventanas pequeñas, comparar tres percentiles de humedad y actualizar las fichas con evidencia. Se corrigió la clasificación de un único incumplimiento en una hora y el tratamiento de empates en diferencias decimales.
 
 Para 1.5 y 1.6 se utilizó Codex en la redacción y en la implementación de controles y pruebas. El contraste con la humedad al 100 % motivó distinguir persistencia de falla confirmada.
+
+En 1.7 y 1.8 se utilizó Codex para comparar dependencias de la operación local y la nube, generar el diagrama y redactar el flujo Git. Se añadió una prueba de regresión para la interrupción de rachas. Las metas de recuperación son supuestos de diseño.

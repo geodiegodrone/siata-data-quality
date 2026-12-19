@@ -5,6 +5,7 @@
 - [Marco conceptual y niveles de procesamiento](parte1/01_marco.md)
 - [Indicadores de calidad](parte1/02_indicadores.md)
 - [Normas y cadena de control](parte1/03_estandares.md)
+- [Arquitectura híbrida y flujo Git](parte1/04_arquitectura.md)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 

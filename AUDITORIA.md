@@ -41,6 +41,25 @@ El verde acredita el requisito evaluado. La calibración en producción y la eva
 | 1.6 Prueba, umbral y bandera por etapa | 🟢 Cumple | [Seis etapas](parte1/03_estandares.md) y [cinco pruebas nuevas](tests/test_control.py) |
 | 1.6 Contraste empírico | 🟢 Cumple | [Estación 367](src/control.py), separación de calibración y evaluación |
 
+## Bloque 2.4 · Arquitectura y repositorios
+
+[Diseño y flujo Git](parte1/04_arquitectura.md) · [Diagrama](parte1/arquitectura.png)
+
+| Literal | Revisión | Evidencia |
+|---|---|---|
+| 1.7 a | 🟢 Cumple | Tres modelos de servicio y tres de despliegue, elección razonada |
+| b | 🟢 Cumple | Tres capas, formatos, particiones y contrato |
+| c | 🟢 Cumple | Orquestación, claves, conflicto y reproceso por ventana |
+| d | 🟢 Cumple | Seis componentes, sincronización y cortes de enlace o proveedor |
+| e | 🟢 Cumple | Catálogo, reglas, linaje, API, roles, retención y tres pares RPO/RTO |
+| f | 🟢 Cumple | Identidades, cifrado y marco colombiano |
+| g | 🟢 Cumple | Escalamiento por cadencia y diagnóstico de enlace |
+| h | 🟢 Cumple | Costos cualitativos, salida de datos y tres controles |
+| i | 🟢 Cumple | Terraform, promoción, piloto y reversión |
+| 1.8 | 🟢 Cumple | Cinco roles, siete prácticas y [caso de regresión](tests/test_control.py) |
+
+La revisión acredita la cobertura del diseño. La infraestructura, las políticas de GitHub y las metas de recuperación son propuestas. El caso de regresión se ejecutó localmente.
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
@@ -48,7 +67,7 @@ El verde acredita el requisito evaluado. La calibración en producción y la eva
 | 1 | 15 | 1.1 a–c y 1.2 | 🟢 Revisado |
 | 1 | 20 | 1.3 y 1.4 | 🟢 Revisado |
 | 1 | 10 | 1.5 y 1.6 | 🟢 Revisado |
-| 1 | 15 | 1.7 a–i, tabla y 1.8 | Pendiente |
+| 1 | 15 | 1.7 a–i, tabla y 1.8 | 🟢 Revisado |
 | 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | Pendiente |
 | 1 | 25 | 1.10 a–d, 1.11 y 1.12 | Pendiente |
 | 2 | 15 | A1–A6 | Perfil parcial |

@@ -1,0 +1,24 @@
+digraph red {
+ graph [newrank=true bgcolor="white" pad=.22 nodesep=.38 ranksep=.38 fontname="DejaVu Sans" fontsize=15]
+ node [shape=box style="rounded,filled" fontname="DejaVu Sans" fontsize=12 margin="0.18,0.12" color="#197569" fillcolor="#e1f6ee" fontcolor="#123043"]
+ edge [color="#486274" arrowsize=.7 fontname="DejaVu Sans" fontsize=10]
+ subgraph cluster_local {
+ label="Operación local · tiempo real" color="#197569" style=rounded margin=18
+ sensor[label="Estaciones\nRegistro persistente"]
+ cola[label="Recepción replicada\nCola de envío"]
+ reglas[label="Reglas y modelo\nVersión aprobada"]
+ aviso[label="Operador de turno\nCanales locales" fillcolor="#16665a" fontcolor=white]
+ sensor->cola->reglas->aviso
+ }
+ subgraph cluster_aws {
+ label="AWS · histórico y consulta" color="#3869a1" style=rounded margin=18
+ node [fillcolor="#eaf2ff" color="#3869a1"]
+ raw[label="S3 · originales\nManifiesto de lote"]
+ job[label="EventBridge y Step Functions\nAWS Glue"]
+ val[label="Iceberg y Parquet\nValidación y linaje"]
+ pub[label="S3 · productos autorizados\nAPI y descargas"]
+ raw->job->val->pub
+ }
+ cola->raw[label="  Reintento" constraint=false minlen=6]
+ {rank=same;cola;raw}
+}
