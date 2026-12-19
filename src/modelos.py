@@ -8,6 +8,7 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from .seleccion import optimizar
 from .eda import leer, locales, tabla
 
 OUT = Path("parte2/modelos")
@@ -99,7 +100,7 @@ def intervalos(f, previo, variable):
     return f
 
 
-def validar(y):
+def validar(y, registro=None):
     x = entradas(y)
     elegible = x.notna().all(axis=1) & y.notna()
     resultados = []
@@ -112,7 +113,10 @@ def validar(y):
         if not escala > 0:
             raise ValueError("MASE sin escala")
         for nombre in MODELOS:
-            pred, p = estimar(nombre,y.name,x[train],y[train],x[test])
+            if registro is None or nombre == "Base":
+                pred, p = estimar(nombre,y.name,x[train],y[train],x[test])
+            else:
+                pred, p = optimizar(nombre,x[train],y[train],x[test],inicio,registro)
             f = pd.DataFrame({"real":y[test],"pred":pred,"modelo":nombre,"escala":escala,
                               "n_train":train.sum(),"variable":y.name})
             f["error"] = f.real - f.pred
@@ -199,10 +203,51 @@ def graficas(datos, pron):
     plt.close(fig)
 
 
+def diferencia(fijo, nuevo):
+    """Bootstrap pareado de bloques móviles de 168 horas, incluidos huecos."""
+    if not fijo.real.equals(nuevo.real):
+        raise ValueError("Las muestras no son comparables")
+    a = pd.concat([fijo.error**2,nuevo.error**2],axis=1).asfreq("h").to_numpy()
+    bloques = np.lib.stride_tricks.sliding_window_view(a,168,axis=0)
+    rng = np.random.default_rng(42)
+    sel = rng.integers(len(bloques),size=(2000,int(np.ceil(len(a)/168))))
+    suma = np.nansum(bloques,axis=2)[sel].sum(axis=1)
+    n = np.isfinite(bloques).sum(axis=2)[sel].sum(axis=1)
+    rmse = np.sqrt(suma/n)
+    return np.quantile(rmse[:,1]-rmse[:,0],[.025,.975])
+
+
+def auditoria(datos, pron, registro):
+    campos = "Variable Mes Familia Etapa Parámetros N1 N2 N3 Pérdida1 Pérdida2 Pérdida3 Media Elegido"
+    texto = "# Validación interna · pérdida cuadrática o Brier\n\n"
+    texto += tabla("Ganadores por corte",campos,[r for r in registro if r[-1]])
+    texto += tabla("Búsqueda completa",campos,registro)
+    (OUT/"busqueda.md").write_text(texto.rstrip()+"\n")
+    pares, agua = [], []
+    for v,y in datos.items():
+        anterior = validar(y)
+        for modelo in MODELOS[1:]:
+            a = anterior[anterior.modelo==modelo]
+            b = pron[(pron.variable==v)&(pron.modelo==modelo)]
+            ia, ib = metricas(a), metricas(b)
+            pares.append([v,modelo,len(a),ia[1],ib[1],ia[2],ib[2],ib[2]-ia[2],*diferencia(a,b)])
+            if v == "p1":
+                for version,f in [("Fijo",a),("CV",b)]:
+                    agua.append([modelo,version,((f.prob-(f.real>0).astype(float))**2).mean(),
+                                 f.loc[f.real>0,"error"].abs().mean()])
+    texto = "# Comparación externa pareada · febrero a abril\n\n"
+    texto += tabla("Diferencia de RMSE (CV menos fijo) e intervalo de remuestreo al 95 %",
+                   "Serie Familia N MAE_fijo MAE_CV RMSE_fijo RMSE_CV Diferencia P2.5 P97.5",pares)
+    texto += tabla("Lluvia", "Familia Versión Brier MAE_húmedo",agua)
+    (OUT/"comparacion.md").write_text(texto.rstrip()+"\n")
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     datos = horarios()
-    pron = pd.concat([validar(y) for _,y in datos.items()])
+    registro = []
+    pron = pd.concat([validar(y,registro) for _,y in datos.items()])
+    auditoria(datos,pron,registro)
     informe(datos,pron)
     graficas(datos,pron)
     return datos, pron
