@@ -60,6 +60,20 @@ El verde acredita el requisito evaluado. La calibración en producción y la eva
 
 La revisión acredita la cobertura del diseño. La infraestructura, las políticas de GitHub y las metas de recuperación son propuestas. El caso de regresión se ejecutó localmente.
 
+## Bloque 2.5 · Acceso público
+
+[Informe en Markdown](parte1/05_auditoria.md) · [PDF de dos páginas](parte1/05_auditoria.pdf)
+
+| Literal | Revisión | Evidencia |
+|---|---|---|
+| 1.9 a | 🟢 Cumple | H1 y H2, aviso de descarga y semántica temporal |
+| 1.9 b | 🟢 Cumple | H3, documentación de acceso para desarrolladores |
+| 1.9 c | 🟢 Cumple | H4, instrucciones duplicadas y contacto |
+| 1.9 d | 🟢 Cumple | Matriz de impacto y esfuerzo a 30, 90 y 180 días, responsables y pruebas de aceptación |
+| Forma | 🟢 Cumple | Dos páginas, tres perfiles, rutas reproducibles y principio por hallazgo |
+
+Alcance de la verificación documental limitado a las páginas públicas consultadas. La descarga efectiva desde datos.siata.gov.co queda sin verificar por HTTP 503 desde el entorno de revisión.
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
@@ -68,7 +82,7 @@ La revisión acredita la cobertura del diseño. La infraestructura, las polític
 | 1 | 20 | 1.3 y 1.4 | 🟢 Revisado |
 | 1 | 10 | 1.5 y 1.6 | 🟢 Revisado |
 | 1 | 15 | 1.7 a–i, tabla y 1.8 | 🟢 Revisado |
-| 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | Pendiente |
+| 1 | 15 | 1.9 a–d con evidencias, máximo dos páginas | 🟢 Revisado en geoportal y tutorial |
 | 1 | 25 | 1.10 a–d, 1.11 y 1.12 | Pendiente |
 | 2 | 15 | A1–A6 | Perfil parcial |
 | 2 | 20 | B1–B6 por archivo | Pendiente |

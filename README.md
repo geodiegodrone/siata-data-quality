@@ -6,6 +6,7 @@
 - [Indicadores de calidad](parte1/02_indicadores.md)
 - [Normas y cadena de control](parte1/03_estandares.md)
 - [Arquitectura híbrida y flujo Git](parte1/04_arquitectura.md)
+- [Auditoría del acceso público](parte1/05_auditoria.md) · [Informe en dos páginas](parte1/05_auditoria.pdf)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 
