@@ -12,15 +12,22 @@
 - [Parte 2 · B1–B6 · Modelado y validación temporal](parte2/modelos/README.md)
 - [Parte 2 · C1–C5 · Detección de anomalías](parte2/anomalias/README.md)
 - [Parte 2 · D1–D5 · Correlaciones y relaciones](parte2/relaciones/README.md)
+- [Parte 2 · E1–E6 · Ingeniería y producción](parte2/ingenieria/README.md) · [Resumen ejecutivo en PDF](parte2/ingenieria/resumen.pdf)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 
 ## Reproducción
 
-Con Python 3.11 o posterior, guardar el ZIP original sin descomprimir en `data/datos_prueba_tecnica_SIATA.zip`. Ejecutar desde la raíz en un entorno virtual con el paquete de zonas horarias del sistema instalado.
+Con Python 3.12 (probado en Linux con 3.12.14), guardar el ZIP original sin descomprimir en `data/datos_prueba_tecnica_SIATA.zip`. Ejecutar desde la raíz en un entorno virtual con el paquete de zonas horarias del sistema instalado.
 
 ```sh
 python -m pip install -r requirements.txt
+python -m src.reproducir
+```
+
+Para ejecutar etapas individuales en el mismo entorno se puede usar la siguiente secuencia.
+
+```sh
 python -m unittest discover -s tests -v
 python -m src.perfil
 python -m src.indicadores
@@ -31,4 +38,16 @@ python -m src.anomalias
 python -m src.relaciones
 ```
 
-Los originales son de uso exclusivo de la evaluación. Se conservan fuera de Git. Los resultados se presentan agregados. Trabajo en curso.
+Los originales son de uso exclusivo de la evaluación y se conservan fuera de Git. Para explorar episodios y relaciones sin el ZIP, ejecutar desde la raíz y abrir [el panel local](http://127.0.0.1:8000/panel/).
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory parte2
+```
+
+Para reconstruir el PDF con capturas, instalar las dependencias opcionales. Si Chromium ya está en el PATH, se puede omitir la instalación del navegador.
+
+```sh
+python -m pip install -r requirements-informe.txt
+python -m playwright install chromium
+python -m src.informe
+```

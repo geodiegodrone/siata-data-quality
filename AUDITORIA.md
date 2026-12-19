@@ -138,6 +138,19 @@ La evaluación documenta subcobertura en situaciones críticas. Cumplir el anál
 
 [Pruebas](tests/test_relaciones.py) de cobertura, dirección circular, desfases con ausencias, ciclo y remuestreo. Dos ejecuciones produjeron tablas y figura idénticas por SHA-256.
 
+## Parte 2 · [Tarea E](parte2/ingenieria/README.md)
+
+| Literal | Estado | Evidencia |
+|---|---|---|
+| E1 | 🟢 Cumple | [Instrucciones](README.md), historial Git y versiones fijadas en [requirements.txt](requirements.txt) |
+| E2 | 🟢 Cumple | [Módulos](src) y [49 pruebas](tests), incluidas reglas de calidad y casos límite |
+| E3 | 🟢 Cumple | [Verificación del ZIP](src/reproducir.py), originales excluidos de Git y salidas derivadas versionadas |
+| E4 | 🟢 Cumple | [Propuesta breve en AWS](parte2/ingenieria/README.md#e4--producción-en-aws) con operación local, recuperación y promoción controlada |
+| E5 | 🟢 Cumple | [Resumen de dos páginas](parte2/ingenieria/resumen.pdf) con dos capturas funcionales, hallazgos y responsables |
+| E6 | 🟢 Cumple | [Declaración de uso](MANIFIESTO_IA.md), decisiones, correcciones y alcance de las verificaciones |
+
+El análisis de A–D se ejecutó desde un clon limpio con Python 3.12.14. El control anterior y posterior del ZIP coincidió. Las pruebas de las vistas incluidas en el PDF se ejecutan por separado con [Playwright](src/informe.py).
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
@@ -152,7 +165,7 @@ La evaluación documenta subcobertura en situaciones críticas. Cumplir el anál
 | 2 | 20 | B1–B6 por archivo | 🟢 Revisado |
 | 2 | 15 | C1–C5 | 🟢 Revisado |
 | 2 | 10 | D1–D5 | 🟢 Revisado |
-| 2 | 20 | E1–E6 | Parcial |
-| 2 | 20 | F1–F7 y diseño | Pendiente |
+| 2 | 20 | E1–E6 | 🟢 Revisado |
+| 2 | 20 | F1–F7 y diseño | Parcial · boceto, episodios y relaciones |
 
 Antes de entregar, reproducir desde un clon limpio, verificar historial sin datos crudos, revisar manifiesto, capturas y resumen de dos páginas, comprobar acceso público y hora de los commits.

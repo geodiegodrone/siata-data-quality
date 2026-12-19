@@ -1,8 +1,10 @@
-# Uso de IA · registro provisional
+# Uso de IA y alcance de la verificación
 
 Se utilizó ChatGPT con Codex para interpretar la rúbrica, explorar los cuatro archivos, preparar el repositorio, redactar el marco conceptual y proponer indicadores, código y pruebas. El objetivo fue contrastar las respuestas con evidencia reproducible y detectar omisiones. Al revisar el conteo de filas se distinguieron los registros fuera del minuto exacto de los minutos realmente cubiertos. Se evitó atribuir automáticamente una causa a las coincidencias entre estaciones.
 
-Las ejecuciones documentadas hasta ahora corresponden al asistente. Queda pendiente que el candidato documente en sus palabras las decisiones que adopte, las modificaciones o descartes y las verificaciones que realice personalmente.
+El candidato definió el trabajo por literal y pidió contrastar el efecto de la ubicación de acceso, resolver el desfase horario con evidencia y exigir búsqueda de hiperparámetros y validación cruzada temporal. Esas decisiones ampliaron el alcance inicial. El asistente hizo las ejecuciones, la redacción, la edición del repositorio y las comprobaciones automatizadas para facilitar la repetición de los cálculos. No se atribuye al candidato una reproducción manual independiente. La interpretación que defienda en entrevista y la decisión de entrega son responsabilidad del candidato.
+
+## Iteraciones y correcciones
 
 En la segunda revisión se utilizó Codex para probar fechas y ventanas pequeñas, comparar tres percentiles de humedad y actualizar las fichas con evidencia. Se corrigió la clasificación de un único incumplimiento en una hora y el tratamiento de empates en diferencias decimales.
 
@@ -25,3 +27,5 @@ En la segunda versión de B, Codex implementó la búsqueda por pliegues tempora
 En C se utilizó Codex para implementar reglas, ajustar Isolation Forest, contrastar códigos y generar el catálogo derivado. Se evitó asignar una causa física a las rarezas estadísticas sin evidencia adicional y se comprobó que cambiar las etiquetas de abril no alterara las detecciones de ese mes.
 
 En D se utilizó Codex para calcular correlaciones, generar las curvas de desfase y contrastar la hipótesis térmica mediante remuestreo por días. Se verificaron las pruebas y la reproducibilidad de las tablas y la figura.
+
+En E, Codex preparó la propuesta de producción, el control de integridad y el resumen para coordinación. Se priorizó la pérdida de cobertura del nivel en horas altas porque el promedio general podía inducir a una decisión insegura. Para obtener las capturas se adelantaron el boceto y las vistas de episodios y relaciones de F. Se comprobaron filtros, paginación y cambio de medida en Chromium, y se inspeccionaron ambas páginas del PDF.
