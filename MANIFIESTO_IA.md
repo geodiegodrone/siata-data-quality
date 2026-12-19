@@ -23,3 +23,5 @@ En B se utilizó Codex para implementar la agregación, descomposición, evaluac
 En la segunda versión de B, Codex implementó la búsqueda por pliegues temporales, el remuestreo por bloques y las pruebas de selección. Se mantuvo la versión anterior como control y se documentaron también los casos en que el ajuste degradó el desempeño.
 
 En C se utilizó Codex para implementar reglas, ajustar Isolation Forest, contrastar códigos y generar el catálogo derivado. Se evitó asignar una causa física a las rarezas estadísticas sin evidencia adicional y se comprobó que cambiar las etiquetas de abril no alterara las detecciones de ese mes.
+
+En D se utilizó Codex para calcular correlaciones, generar las curvas de desfase y contrastar la hipótesis térmica mediante remuestreo por días. Se verificaron las pruebas y la reproducibilidad de las tablas y la figura.

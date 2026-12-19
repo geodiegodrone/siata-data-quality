@@ -11,6 +11,7 @@
 - [Parte 2 · A1–A6 · Análisis exploratorio](parte2/eda/README.md)
 - [Parte 2 · B1–B6 · Modelado y validación temporal](parte2/modelos/README.md)
 - [Parte 2 · C1–C5 · Detección de anomalías](parte2/anomalias/README.md)
+- [Parte 2 · D1–D5 · Correlaciones y relaciones](parte2/relaciones/README.md)
 - [Auditoría de requisitos](AUDITORIA.md)
 - [Uso de IA](MANIFIESTO_IA.md)
 
@@ -27,6 +28,7 @@ python -m src.control
 python -m src.eda
 python -m src.modelos
 python -m src.anomalias
+python -m src.relaciones
 ```
 
 Los originales son de uso exclusivo de la evaluación. Se conservan fuera de Git. Los resultados se presentan agregados. Trabajo en curso.

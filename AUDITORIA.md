@@ -126,6 +126,18 @@ La evaluación documenta subcobertura en situaciones críticas. Cumplir el anál
 
 [Pruebas](tests/test_anomalias.py) de reglas, métricas, episodios y separación temporal. La clasificación es inferencial. Los indicadores miden acuerdo con la fuente, sin acreditar causalidad física ni aptitud para alertamiento autónomo.
 
+## Parte 2 · [Tarea D](parte2/relaciones/README.md)
+
+| Literal | Estado | Evidencia |
+|---|---|---|
+| D1 | 🟢 Cumple | [Pares internos, ángulos y grupos de calidad](parte2/relaciones/resultados.md) en cuatro archivos |
+| D2 | 🟢 Cumple | [Seis curvas](parte2/relaciones/rezagos.png), cobertura horaria, desfases y limitaciones espaciales |
+| D3 | 🟢 Cumple | Comparación original, ajuste por mes y hora y primeras diferencias |
+| D4 | 🟢 Cumple | Pearson y Spearman con análisis de empates y extremos |
+| D5 | 🟢 Cumple | Contraste diurno por periodos e intervalos por bloques diarios |
+
+[Pruebas](tests/test_relaciones.py) de cobertura, dirección circular, desfases con ausencias, ciclo y remuestreo. Dos ejecuciones produjeron tablas y figura idénticas por SHA-256.
+
 ## Plan de trabajo y pesos
 
 | Parte | Puntos posibles | Alcance | Estado |
@@ -139,7 +151,7 @@ La evaluación documenta subcobertura en situaciones críticas. Cumplir el anál
 | 2 | 15 | A1–A6 | 🟢 Revisado |
 | 2 | 20 | B1–B6 por archivo | 🟢 Revisado |
 | 2 | 15 | C1–C5 | 🟢 Revisado |
-| 2 | 10 | D1–D5 | Pendiente |
+| 2 | 10 | D1–D5 | 🟢 Revisado |
 | 2 | 20 | E1–E6 | Parcial |
 | 2 | 20 | F1–F7 y diseño | Pendiente |
 
